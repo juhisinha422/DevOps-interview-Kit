@@ -1,0 +1,48 @@
+Learning GitHub Actions – Day 17: Environment Variables
+Continuing Phase 2: Workflow Configuration in my GitHub Actions learning journey!
+
+📌 What are Environment Variables?
+Environment variables are key-value pairs used to store configuration information that can be accessed by jobs and steps during workflow execution.
+In GitHub Actions, we can define environment variables at three different levels:
+Workflow level: Available throughout the workflow.
+Job level: Available to all steps within a specific job.
+Step level: Available only within a specific step.
+They help manage configuration values without hardcoding them directly into commands.
+
+🛠️ Practical Example:
+
+name: Environment Variables Demo
+
+  on:
+   push:
+     branches:
+       - main
+
+  env:
+   APP_NAME: DevOps-App
+
+  jobs:
+   build:
+     runs-on: ubuntu-latest
+     env:
+       ENVIRONMENT: Development
+
+      steps:
+       - name: Display Application Details
+         env:
+           VERSION: 1.0
+         run: |
+           echo "Application: $APP_NAME"
+           echo "Environment: $ENVIRONMENT" 
+          echo "Version: $VERSION"
+
+🔍 How it works:
+env: Defines environment variables.
+APP_NAME: Available throughout the workflow.
+ENVIRONMENT: Available within the build job.
+VERSION: Available only within the specific step.
+$VARIABLE_NAME: Accesses environment variables in Linux shell commands.
+
+💡 Key Takeaway:
+Environment variables help manage configuration values efficiently and make GitHub Actions workflows cleaner, more flexible, and easier to maintain.
+🔐 For sensitive information such as passwords and tokens, GitHub Secrets should be used instead of plain environment variables.
