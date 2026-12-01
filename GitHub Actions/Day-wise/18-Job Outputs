@@ -1,0 +1,43 @@
+Learning GitHub Actions – Job Outputs
+Continuing Phase 2: Workflow Configuration in my GitHub Actions learning journey!
+
+📌 What are Job Outputs?
+Job outputs in GitHub Actions allow us to pass data from one job to another job within the same workflow.
+Since jobs run independently and may execute on different runners, job outputs provide a way to share important information between them.
+They are particularly useful in CI/CD pipelines where one job generates information that another job needs, such as application versions, build details, or deployment information.
+
+🛠️ Practical Example:
+
+name: Job Outputs Demo
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   build:
+     runs-on: ubuntu-latest
+     outputs:
+       app_version: ${{ steps.version.outputs.app_version }}
+     steps:
+       - name: Set Application Version
+         id: version
+         run: echo "app_version=1.0.0" >> "$GITHUB_OUTPUT"
+
+    deploy:
+     runs-on: ubuntu-latest 
+    needs: build
+     steps:
+       - name: Display Application Version
+         run: echo "Deploying version ${{ needs.build.outputs.app_version }}"
+
+🔍 How it works:
+id: version – Assigns an identifier to the step.
+$GITHUB_OUTPUT – Sets an output value from the step.
+steps.version.outputs.app_version – References the step output.
+outputs – Exposes the step output at the job level.
+needs: build – Makes the deploy job depend on the build job.
+needs.build.outputs.app_version – Retrieves the output from the build job.
+
+💡 Key Takeaway:
+Job outputs help share data between dependent jobs, making CI/CD workflows more dynamic, connected, and efficient.
