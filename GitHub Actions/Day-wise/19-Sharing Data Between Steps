@@ -1,0 +1,40 @@
+Learning GitHub Actions – Sharing Data Between Steps
+In GitHub Actions, steps within the same job often need to share information with each other.
+For example, one step may generate a version number, and the next step may use that version during the build or deployment process.
+
+📌 What is Sharing Data Between Steps?
+GitHub Actions allows us to share data between steps in the same job using step outputs.
+We can create an output in one step using the $GITHUB_OUTPUT environment file and access it in another step using the steps context.
+
+🛠️ Practical Example:
+
+name: Share Data Between Steps
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   build:
+     runs-on: ubuntu-latest
+
+      steps:
+       - name: Generate Version
+         id: version
+         run: echo "app_version=1.0.0" >> "$GITHUB_OUTPUT"
+
+        - name: Display Version
+         run: echo "Application version: ${{ steps.version.outputs.app_version }}"
+
+🔍 How it works:
+id: version gives the first step an identifier.
+echo "app_version=1.0.0" >> "$GITHUB_OUTPUT" creates a step output named app_version.
+${{ steps.version.outputs.app_version }} accesses that output in the next step.
+The second step displays the shared version value.
+
+💡 Key Takeaway:
+Step outputs help us pass generated values between steps within the same job.
+Remember:
+Use $GITHUB_OUTPUT to set step outputs.
+Use steps.<step_id>.outputs.<output_name> to access them.
+For sharing data between different jobs, use job outputs with needs.
