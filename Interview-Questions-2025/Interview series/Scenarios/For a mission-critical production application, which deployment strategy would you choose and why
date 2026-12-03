@@ -1,0 +1,21 @@
+For a mission-critical production application, which deployment strategy would you choose and why? in devops
+
+For a mission-critical production application, I would choose the Blue-Green Deployment strategy because it provides near-zero downtime, minimizes deployment risk, and allows quick rollback if something goes wrong
+
+Blue Environment: Currently running production application.
+Green Environment: New application version being deployed and tested.
+
+1. Users access the Blue environment (V1).
+2. Deploy the new application version V2 into the Green environment.
+3. Run smoke tests, integration tests, and health checks on Green.
+4. Once all tests pass, switch the load balancer traffic from Blue to Green.
+5. Users now access V2 without application downtime.
+6. If V2 has an issue, immediately switch traffic back to Blue.
+
+Advantages
+1. Zero/near-zero downtime
+2. Quick rollback
+3. Low deployment risk
+4. Easy validation
+5. Better availability
+
