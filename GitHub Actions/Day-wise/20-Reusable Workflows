@@ -1,0 +1,52 @@
+Learning GitHub Actions – Reusable Workflows
+As CI/CD pipelines grow, we may find ourselves repeating the same workflow logic across multiple repositories or projects.
+GitHub Actions provides Reusable Workflows to help us reduce duplication and keep our automation organized.
+
+📌 What are Reusable Workflows?
+Reusable workflows allow us to define a workflow once and call it from other workflows.
+Instead of writing the same build, test, or deployment steps repeatedly, we can create a common workflow and reuse it whenever needed.
+
+🛠️ Practical Example:
+1. Create the reusable workflow
+File: .github/workflows/build.yml
+
+name: Reusable Build Workflow
+  on:
+   workflow_call:
+
+  jobs:
+   build:
+     runs-on: ubuntu-latest
+     steps:
+       - name: Checkout Repository
+         uses: actions/checkout@v4
+
+        - name: Build Application
+         run: echo "Building application..."
+
+2. Call the reusable workflow
+File: .github/workflows/main.yml
+
+name: Main Workflow
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   call-build:
+     uses: ./.github/workflows/build.yml
+
+🔍 How it works:
+workflow_call makes the workflow available for reuse.
+The reusable workflow contains the common build job.
+The main workflow calls it using the uses keyword.
+When the main workflow runs, GitHub Actions executes the reusable workflow.
+
+💡 Key Takeaway:
+Reusable workflows help us:
+Avoid duplicating CI/CD pipeline logic.
+Maintain consistent build and deployment processes.
+Simplify workflow maintenance.
+Reuse automation across multiple repositories.
+Reusable workflows are especially useful when managing standardized CI/CD pipelines across multiple applications or teams.
