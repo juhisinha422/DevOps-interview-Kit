@@ -1,0 +1,41 @@
+Day 61/365 — Kubernetes Pod Stuck in Pending? ⏳
+
+You deploy your app. The pod gets created.
+
+But it never starts. Not ContainerCreating. Not CrashLoopBackOff. Just Pending. Forever.
+
+The tricky part is that Pending means the scheduler hasn't placed your pod on any node yet. So there are no container logs to check. Nothing has even started.
+
+Here's how I troubleshoot it:
+
+Step 1: Describe the pod
+
+`kubectl describe pod <pod-name> -n <namespace>`
+
+Go straight to the Events section. The scheduler usually tells you exactly what's wrong, with a message like "0/3 nodes are available: Insufficient cpu."
+
+Step 2: Check the common causes
+
+• Not enough CPU or memory on the nodes
+• Resource requests set higher than any node can offer
+• Taints on nodes with no matching tolerations
+• nodeSelector or affinity rules that match no node
+• PVC not bound, so the pod can't be scheduled
+• Node pool at max size, so the cluster can't scale up
+
+Step 3: Check your nodes
+
+`kubectl get nodes`
+`kubectl describe node <node-name>`
+
+Look at Allocated resources and Taints. Compare them with what your pod is asking for.
+
+Step 4: Check cluster events
+
+`kubectl get events -n <namespace> --sort-by=.lastTimestamp`
+
+This helps when the pod events don't give you the full picture.
+
+One thing I've learned: a lot of Pending pods come down to resource requests that were copied from another service and never tuned. Request what the app actually needs, not what looked safe.
+
+Pending means "no node is willing or able to take this pod." Your job is to find out why.
