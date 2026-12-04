@@ -1,0 +1,37 @@
+Day 60/365 — Kubernetes Pod in CrashLoopBackOff? 🔁
+
+Your pod starts. Crashes. Restarts. Crashes again.
+
+And Kubernetes keeps waiting longer between each attempt.
+
+I've seen people restart the pod 10 times hoping it fixes itself. It won't. CrashLoopBackOff isn't the problem, it's just the symptom.
+
+Here's how I debug it:
+
+Step 1: Check the logs of the crashed container
+
+`kubectl logs <pod-name> -n <namespace> --previous`
+
+That `--previous` flag is the one most people forget. Without it, you only see the new container's logs, which are usually empty.
+
+Step 2: Describe the pod
+
+`kubectl describe pod <pod-name> -n <namespace>`
+
+Look at the Last State, Exit Code, and Events section.
+
+Exit Code 1 usually means an application error.
+Exit Code 137 usually means OOMKilled, so check your memory limits.
+Exit Code 127 usually means the command wasn't found.
+
+Step 3: Check the usual suspects
+
+• Wrong command or args in the manifest
+• Missing environment variables, Secrets or ConfigMaps
+• App can't reach its database or dependency
+• Liveness probe failing too early
+• Memory limit set too low
+
+My rule: Logs tell you what the app said. Describe tells you what Kubernetes did. You need both to find the real cause.
+
+Next time you see CrashLoopBackOff, don't panic. Read the exit code first.
