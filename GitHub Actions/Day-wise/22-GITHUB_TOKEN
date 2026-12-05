@@ -1,0 +1,44 @@
+ Learning GitHub Actions – GITHUB_TOKEN
+Continuing Phase 3: Security and Reliability 🔐
+GitHub Actions workflows often need to interact with GitHub repositories—for example, to read repository contents, create releases, or update pull requests.
+Instead of manually creating and storing a personal access token for every workflow, GitHub provides a built-in token called GITHUB_TOKEN.
+
+📌 What is GITHUB_TOKEN?
+GITHUB_TOKEN is an automatically generated token that GitHub provides to each workflow run.
+It allows workflows to authenticate and perform actions on a repository based on the permissions granted to the token.
+
+🛠️ Practical Example:
+name: GITHUB_TOKEN Demo
+  on:
+   push:
+     branches:
+       - main
+
+  permissions:
+   contents: read
+
+  jobs:
+   repository-access:
+     runs-on: ubuntu-latest
+
+      steps:
+       - name: Checkout Repository
+         uses: actions/checkout@v4
+         with:
+           token: ${{ secrets.GITHUB_TOKEN }}
+
+        - name: Display Repository Information
+         run: echo "Repository checkout completed successfully!"
+
+🔍 How it works:
+GitHub automatically creates GITHUB_TOKEN for the workflow run.
+permissions: contents: read grants the token read-only access to repository contents.
+${{ secrets.GITHUB_TOKEN }} passes the token to the checkout action.
+The checkout action uses the token to access the repository.
+
+💡 Key Takeaway:
+GITHUB_TOKEN is automatically generated for each workflow run.
+It helps workflows securely interact with GitHub APIs and repositories.
+Permissions can be restricted using the permissions key.
+Always follow the principle of least privilege and grant only the permissions required.
+Remember: GITHUB_TOKEN is different from a Personal Access Token (PAT). It is short-lived and scoped to the repository where the workflow runs.
