@@ -1,0 +1,9 @@
+AWS CloudWatch vs CloudTrail vs AWS Config
+
+🔹 CloudWatch: Monitors AWS resources, application logs, metrics and alarms.
+
+🔹 CloudTrail: Tracks who performed what action in your AWS account and when.
+
+🔹 AWS Config: Tracks resource configuration changes and checks compliance.
+
+All three are essential for building secure and reliable AWS infrastructure.
