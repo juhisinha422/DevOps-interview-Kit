@@ -1,0 +1,38 @@
+𝟑𝟎 𝐌𝐮𝐬𝐭-𝐊𝐧𝐨𝐰 𝐃𝐞𝐯𝐎𝐩𝐬 𝐓𝐞𝐫𝐦𝐬 (𝐎𝐧𝐞-𝐋𝐢𝐧𝐞 𝐂𝐡𝐞𝐚𝐭 𝐒𝐡𝐞𝐞𝐭)
+
+𝐋𝐢𝐧𝐮𝐱 & 𝐍𝐞𝐭𝐰𝐨𝐫𝐤𝐢𝐧𝐠
+1. Kernel → Core component that manages system resources.
+2. Shell → Interface used to interact with the operating system.
+3. Process → A running instance of a program.
+4. PID → Unique identifier assigned to a process.
+5. SSH → Secure protocol for remote server access.
+6. DNS → Converts domain names into IP addresses.
+7. Port → Logical endpoint for network communication.
+8. Firewall → Controls incoming and outgoing network traffic.
+
+𝐃𝐨𝐜𝐤𝐞𝐫 & 𝐊𝐮𝐛𝐞𝐫𝐧𝐞𝐭𝐞𝐬
+9. Dockerfile → Instructions used to build a Docker image.
+10. Volume → Persistent storage for container data.
+11. Bind Mount → Maps a host directory into a container.
+12. Docker Compose → Defines and runs multi-container applications.
+13. Registry → Stores and distributes container images.
+14. ReplicaSet → Maintains the desired number of Pod replicas.
+15. ConfigMap → Stores non-sensitive Kubernetes configuration.
+16. Liveness Probe → Checks whether a container should be restarted.
+17. Readiness Probe → Checks whether a Pod can receive traffic.
+𝐂𝐥𝐨𝐮𝐝 & 𝐓𝐞𝐫𝐫𝐚𝐟𝐨𝐫𝐦
+18. EC2 → AWS virtual server service.
+19. S3 → AWS object storage service.
+20. Security Group → Virtual firewall for AWS resources.
+21. AMI → Template used to launch EC2 instances.
+22. Backend → Defines where Terraform state is stored.
+23. Provider → Plugin that allows Terraform to manage infrastructure.
+24. Plan → Shows the changes Terraform intends to make.
+
+𝐂𝐈/𝐂𝐃 & 𝐌𝐨𝐧𝐢𝐭𝐨𝐫𝐢𝐧𝐠
+25. Webhook → Sends an automatic notification when an event occurs.
+26. Runner → Machine or agent that executes CI/CD jobs.
+27. Stage → Logical phase of a CI/CD pipeline.
+28. Alert → Notification triggered when a monitoring condition is met.
+29. SLA → Agreed service availability or performance commitment.
+30. SLI → Metric used to measure service reliability.
