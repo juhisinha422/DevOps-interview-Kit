@@ -1,0 +1,13 @@
+Describe troubleshooting of Git merge conflicts in pipelines.
+
+1. Git merge conflicts occur when two developers or branches modify the same lines of a file, or when Git cannot automatically combine changes.
+2. In a DevOps environment, merge conflicts can cause CI/CD pipelines to fail during source-code integration, pull requests, or deployment preparation.
+3. To prevent merge conflicts in CI/CD pipelines
+   A. Regularly pull latest main branch changes.
+   B. Avoid large code changes in one PR.
+   C. Inform team members about shared file changes.
+4. whenever a CI/CD pipeline fails due to Git merge conflicts, I first check the pipeline logs to identify the conflicting files.
+Then I fetch the latest changes from the main branch and merge them into the feature branch. I manually resolve conflicts, remove Git conflict markers, and validate the updated code.
+5. After that, I commit and push the changes. The CI/CD pipeline gets triggered again, where I verify build, unit tests, code quality, and security scans.
+6. To prevent future conflicts, I encourage developers to synchronize branches frequently, create smaller pull requests, and enforce branch protection rules.
+
