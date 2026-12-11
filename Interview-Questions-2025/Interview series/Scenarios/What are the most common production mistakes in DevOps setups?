@@ -1,0 +1,30 @@
+What are the most common production mistakes in DevOps setups?
+1. Deploying directly to production without testing
+Mistake: Developers deploy code directly to production without proper testing in Dev, QA, or staging environments.
+2. No rollback strategy
+Mistake: Deploying a new version without having a rollback plan.
+Example: Version 2.0 is deployed, but the application starts returning HTTP 500 errors.
+3. Improper secrets management
+Mistake: Storing passwords, API keys, and database credentials directly in GitHub repositories or configuration files.
+4. Insufficient monitoring and alerting
+Mistake: Not monitoring CPU, memory, disk, network, and application health.
+5. Incorrect Kubernetes resource limits
+Mistake: Not defining CPU and memory requests and limits.
+6. No backup and disaster recovery strategy
+Mistake: Not taking regular backups of databases, application data, and infrastructure configurations.
+7. Poor CI/CD pipeline configuration
+Mistake: Deploying code without security checks, automated testing, or image validation.
+8. Terraform state management mistakes
+Mistake: Using local Terraform state files in team environments or allowing multiple users to modify state simultaneously.
+9. No environment separation
+Mistake: Using the same configuration for Dev, QA, and Production.
+10. Improper Kubernetes health checks
+Mistake: Not configuring liveness, readiness, and startup probes.
+11. Not implementing autoscaling
+Mistake: Running applications with fixed resources despite changing traffic.
+12. Poor network and firewall configuration
+Mistake: Opening unnecessary ports or allowing unrestricted inbound traffic.
+13. Ignoring application logs
+Mistake: Not collecting or centralizing logs from production applications.
+14. Database migration mistakes
+Mistake: Changing database schemas without considering application compatibility.
