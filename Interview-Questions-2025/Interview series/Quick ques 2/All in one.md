@@ -1,3 +1,95 @@
+# Senior DevOps Production Troubleshooting – Interview Questions & Answers
+## 4+ Years Experience | Linux | Docker | Kubernetes | AWS | Jenkins | Terraform
+
+## Linux & Troubleshooting
+
+### Q1. Your production server experiences high CPU utilization, but no single process shows excessive usage. How would you investigate?
+
+If a production server experiences high CPU utilization but no single process shows excessive usage, I would investigate CPU utilization at the system level instead of focusing only on individual processes. First, I would use `top`, `htop`, `mpstat -P ALL 1`, and `vmstat 1` to understand CPU usage across all cores and distinguish between user CPU, system CPU, I/O wait, and idle time. I would check whether the workload is distributed across multiple processes or threads and investigate short-lived processes that may not appear consistently in `top`. I would use `pidstat -u 1` and `ps -eLf` to analyze per-process and per-thread CPU utilization. If system CPU is high, I would investigate kernel activity, excessive context switching, interrupts, or network packet processing using tools such as `sar`, `vmstat`, and `mpstat`. If I/O wait is high, I would check disk performance using `iostat -xz 1` and investigate storage bottlenecks. I would also review application logs, scheduled jobs, recent deployments, and system metrics. Once I identify the bottleneck, I would optimize the workload or address the infrastructure issue without unnecessarily restarting the production server.
+
+### Q2. Your application is running, but users cannot access it. How would you troubleshoot without restarting the server?
+
+If the application process is running but users cannot access it, I would troubleshoot the complete connectivity path without restarting the server. First, I would verify that the application is listening on the expected port using `ss -tulnp` and check whether it is bound to `127.0.0.1` or `0.0.0.0`. I would test the application locally using `curl -v http://localhost:<port>` and then test it using the server's private IP to isolate whether the issue is application-level or network-related. Next, I would check DNS resolution, firewall rules, security groups, NACLs, reverse proxy configuration, and load balancer health. I would inspect application logs, NGINX or Apache access and error logs, and system resource utilization using `top`, `free -m`, and `df -h`. I would also check whether connection limits, thread pools, or file descriptors are exhausted using `ulimit -n` and `lsof`. If the application is responding locally but not externally, I would focus on networking and routing rather than restarting the application. After fixing the root cause, I would validate the request flow from the client to the application.
+
+## Docker & Kubernetes
+
+### Q3. A Docker container is running, but the application is inaccessible externally. What would you check?
+
+If a Docker container is running but the application is inaccessible externally, I would first verify the container status and application logs using `docker ps` and `docker logs <container-name>`. I would inspect whether the application is listening on the correct port inside the container using `docker exec -it <container-name> sh` and tools such as `ss -tulnp` or `curl`. I would check whether the application is bound to `127.0.0.1` instead of `0.0.0.0`, which can prevent access through Docker port forwarding. Next, I would verify port mapping using `docker port <container-name>` and confirm that the host port is mapped correctly to the container port. I would test connectivity from the Docker host using `curl` and inspect host firewall rules, EC2 security groups, and Docker bridge or custom network configuration. If the application is accessible locally but not externally, I would focus on host networking and security configuration. After resolving the issue, I would add container health checks and connectivity validation to the deployment process.
+
+### Q4. Your Kubernetes pod is continuously restarting with CrashLoopBackOff. How would you find the root cause?
+
+If a Kubernetes pod is continuously restarting with CrashLoopBackOff, I would first investigate the failure reason instead of immediately restarting or deleting the pod. I would use `kubectl get pods -n <namespace>` and `kubectl describe pod <pod-name> -n <namespace>` to inspect restart counts, events, exit codes, and probe failures. Then I would check the previous container logs using `kubectl logs <pod-name> -n <namespace> --previous` to identify application crashes or configuration errors. I would investigate common causes such as incorrect environment variables, missing ConfigMaps or Secrets, database connectivity issues, application exceptions, OOMKilled events, and failing liveness probes. I would also inspect CPU and memory limits, startup probe configuration, node resource pressure, and recent deployment changes. If the issue started after a new release, I would compare the new image and configuration with the previous stable version. Once I identify the root cause, I would correct the configuration or application issue and monitor the pod recovery. If necessary, I would perform a controlled rollback to restore service.
+
+### Q5. Your application works in development but fails after deployment to Kubernetes. How would you troubleshoot?
+
+If an application works in development but fails after deployment to Kubernetes, I would compare the development and Kubernetes environments to identify configuration or runtime differences. First, I would inspect pod status, events, and application logs using `kubectl describe pod` and `kubectl logs`. I would verify that the deployed image is the correct version and that the image architecture, runtime dependencies, and startup command are compatible with the Kubernetes environment. Next, I would check ConfigMaps, Secrets, environment variables, mounted volumes, service accounts, and resource requests and limits. I would investigate whether the application depends on localhost, hardcoded IP addresses, local filesystem paths, or environment-specific configuration that is not available inside the container. I would also check Kubernetes DNS, Service endpoints, NetworkPolicies, and connectivity to external dependencies such as RDS or Redis. For Java applications, I would inspect JVM memory settings and startup behavior under container resource limits. After identifying the difference, I would fix the deployment configuration, validate it in staging, and release it through a controlled rollout.
+
+## AWS & Infrastructure
+
+### Q6. Your EC2 instance suddenly becomes unreachable through SSH. How would you investigate?
+
+If an EC2 instance suddenly becomes unreachable through SSH, I would first check the EC2 instance state and both system and instance status checks in the AWS console. I would verify that the instance still has the expected public or private IP address and that I am using the correct SSH username and private key. Next, I would inspect the security group to ensure that TCP port 22 is allowed from my authorized source IP and verify the subnet route table, Internet Gateway, NACLs, and any VPN or bastion connectivity. If the network configuration is correct, I would investigate operating system issues such as high CPU, memory exhaustion, disk full conditions, or a failed SSH daemon. I would use EC2 Serial Console, AWS Systems Manager Session Manager, or another approved recovery mechanism if normal SSH is unavailable. I would also check system logs and recent changes to identify the root cause. If the instance is suffering from infrastructure-level problems, I would follow a controlled AWS recovery procedure while considering instance-store data, attached volumes, and application availability. After recovery, I would validate SSH connectivity and improve monitoring or access configuration to prevent recurrence.
+
+### Q7. Your application behind an AWS Load Balancer starts returning 502 errors. What would you check?
+
+If an application behind an AWS Load Balancer starts returning HTTP 502 errors, I would first determine whether the error is generated by the load balancer or the backend application. For an ALB, I would inspect access logs and CloudWatch metrics such as `HTTPCode_ELB_5XX_Count`, `HTTPCode_Target_5XX_Count`, target response time, and target health. I would check whether the backend application is listening on the expected port and whether the ALB is forwarding traffic using the correct protocol and target group configuration. I would inspect security groups, health check settings, connection timeouts, and target registration. If the backend is running on EC2, I would check application logs, NGINX or Apache logs, resource utilization, and connection handling. If it is running on EKS, I would inspect pod readiness, Service endpoints, Ingress configuration, and ingress controller logs. I would also check whether the backend is closing connections unexpectedly or failing under load. After identifying the issue, I would restore healthy targets, correct the configuration, or roll back an unstable release and validate that the 502 error rate returns to normal.
+
+## CI/CD & Terraform
+
+### Q8. Your Jenkins pipeline was working yesterday, but today's deployment is failing. How would you debug it?
+
+If my Jenkins pipeline was working yesterday but today's deployment is failing, I would first inspect the Jenkins console output and identify the exact stage where the failure occurred. I would compare the latest successful build with the failed build to identify changes in application code, dependencies, Jenkins plugins, agent configuration, environment variables, or infrastructure. I would verify Jenkins agent health, available disk space using `df -h`, memory utilization, Java and Maven versions, Git connectivity, and access to artifact repositories such as Artifactory or Docker Hub. If the pipeline fails during dependency resolution, I would investigate repository connectivity, dependency versions, and authentication. If it fails during Docker image building or deployment, I would check Docker daemon availability, image tags, registry credentials, Kubernetes access, and deployment logs. I would reproduce the failure in a controlled environment if necessary and fix the root cause rather than repeatedly rerunning the pipeline. After recovery, I would document the RCA and improve pipeline validation, dependency management, and monitoring.
+
+### Q9. Two engineers execute Terraform apply simultaneously. What problems could occur, and how would you prevent them?
+
+If two engineers execute Terraform apply simultaneously against the same infrastructure and state without proper locking, they may create conflicting resource changes, overwrite state updates, or leave Terraform state inconsistent with the actual AWS infrastructure. This can result in duplicate resources, unexpected modifications, failed deployments, or resource destruction during a later apply. To prevent this, I use a remote Terraform backend such as Amazon S3 with native state locking enabled through `use_lockfile = true`. This allows Terraform to acquire a lock before performing state-changing operations and prevents concurrent operations on the same state. I also enforce production deployments through CI/CD pipelines, use controlled IAM permissions, and establish a team workflow where infrastructure changes are reviewed and applied through approved pipelines. If state inconsistency occurs, I stop further Terraform operations, inspect the actual AWS resources and current state, and take a backup before attempting recovery. I verify whether any active lock or operation remains, then use controlled state recovery methods and run a fresh plan. I never force-unlock or manually modify state without understanding the impact because it can introduce additional infrastructure inconsistencies.
+
+### Q10. A deployment succeeds, but the application becomes unhealthy in production. How would you implement rollback?
+
+If a deployment succeeds but the application becomes unhealthy in production, I first confirm the impact using health checks, application logs, monitoring dashboards, latency, and error rates. I determine whether the issue is related to the new application version, configuration changes, infrastructure capacity, or a dependency. If the new release is responsible, I initiate a controlled rollback to the previous stable version. In Kubernetes, I can use `kubectl rollout undo deployment/<deployment-name> -n <namespace>` after verifying the previous ReplicaSet and image version. In Jenkins, I maintain versioned artifacts and container images so that the previous release can be redeployed reliably. If the application is behind an ALB, I may use blue-green deployment by shifting traffic back to the previous healthy target group or environment. Before rollback, I check database schema and data compatibility to ensure that the previous application version can safely operate with the current database. After rollback, I validate pod or instance health, target group status, application functionality, and error rates. Once the service is stable, I perform RCA and introduce stronger deployment validation, canary releases, automated health checks, and rollback triggers to prevent similar incidents.
+
+---
+
+## Production Troubleshooting Commands
+
+| Technology | Commands |
+|---|---|
+| Linux CPU | `top`, `htop`, `mpstat -P ALL 1`, `pidstat -u 1` |
+| Linux Memory | `free -m`, `vmstat 1`, `ps aux` |
+| Linux Disk | `df -h`, `du -sh`, `iostat -xz 1` |
+| Linux Network | `ss -tulnp`, `curl -v`, `nc -vz` |
+| Docker | `docker ps`, `docker logs`, `docker exec`, `docker port` |
+| Kubernetes | `kubectl get pods`, `kubectl describe pod`, `kubectl logs --previous` |
+| Kubernetes Rollback | `kubectl rollout undo deployment/<name> -n <namespace>` |
+| AWS Identity | `aws sts get-caller-identity` |
+| EC2 Recovery | Status checks, SSM Session Manager, EC2 Serial Console |
+| ALB Troubleshooting | Target Health, Access Logs, CloudWatch Metrics |
+| Terraform | `terraform plan`, `terraform state list`, `terraform force-unlock` |
+| Jenkins | Console Output, Build History, Agent Logs |
+
+## Senior DevOps Production Troubleshooting Approach
+
+In production, I follow a structured troubleshooting approach rather than restarting services immediately.
+
+**Identify:** Understand the failure, affected users, and severity.
+
+**Investigate:** Analyze logs, metrics, resource utilization, recent deployments, and configuration changes.
+
+**Isolate:** Identify whether the issue is in the application, infrastructure, networking, security, or dependency layer.
+
+**Recover:** Apply a controlled fix, rollback, or scaling strategy while minimizing downtime and protecting data.
+
+**Validate:** Confirm service availability, health checks, latency, error rates, and end-to-end functionality.
+
+**Prevent:** Document RCA, improve monitoring, automate checks, and implement preventive measures.
+
+### Interview Closing Statement
+
+"My approach to production troubleshooting is to identify the root cause before making changes. I focus on restoring service safely with minimal downtime, protecting production data, and validating the complete application flow after recovery. Once the incident is resolved, I document the RCA and implement preventive measures through automation, monitoring, and infrastructure improvements."
+
+
+
 # Senior DevOps Engineer Interview Questions & Answers – Internal Working and Architecture
 
 **Experience Level:** 4+ Years  
