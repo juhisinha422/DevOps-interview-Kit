@@ -1,0 +1,51 @@
+Learning GitHub Actions – Environments and Deployment Protection Rules
+
+In real-world DevOps projects, we usually deploy applications across multiple environments, such as Development, Staging, and Production.
+But deploying directly to Production without proper checks can be risky. GitHub Actions provides Environments and Deployment Protection Rules to help control and secure deployments.
+
+📌 What are Environments and Deployment Protection Rules?
+Environments allow us to define deployment targets such as Development, Staging, and Production. We can also store environment-specific secrets and variables.
+Deployment Protection Rules help control when a deployment can proceed. For example, we can require manual approval before deploying to Production.
+
+🛠️ Practical Example:
+1. Create an Environment in GitHub:
+Go to Repository → Settings → Environments.
+Create an environment named production.
+Configure required reviewers under Deployment protection rules.
+Add environment-specific secrets or variables if required.
+
+2. Use the Environment in a Workflow:
+name: Production Deployment
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   deploy:
+     runs-on: ubuntu-latest
+     environment: production
+
+      steps:
+       - name: Checkout Repository 
+         uses: actions/checkout@v4
+
+        - name: Deploy Application
+         run: echo "Deploying application to Production..."
+
+🔍 How it works:
+The workflow runs when code is pushed to the main branch.
+The deployment job targets the production environment.
+GitHub checks the configured deployment protection rules.
+If manual approval is required, an authorized reviewer must approve the deployment.
+After approval, the deployment job continues and executes its steps.
+
+💡 Key Takeaway:
+GitHub Environments help us manage deployments safely across different stages.
+Best practices:
+Create separate Development, Staging, and Production environments.
+Use environment-specific secrets and variables.
+Require manual approval for critical production deployments.
+Restrict which branches or tags can deploy to Production.
+Use protection rules to prevent unauthorized deployments.
+Remember: Environments organize deployments, while protection rules help control when deployments are allowed to proceed.
