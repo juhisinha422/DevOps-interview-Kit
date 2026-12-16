@@ -1,0 +1,53 @@
+Learning GitHub Actions – Required Reviewers and Approvals
+
+In real-world DevOps projects, deploying directly to Production without reviewing changes can introduce risks.
+Before releasing an application, teams often require approval from a senior engineer, team lead, or authorized reviewer.
+GitHub Actions provides Required Reviewers to help control production deployments.
+
+📌 What are Required Reviewers and Approvals?
+Required reviewers are authorized users or teams who must approve a deployment before a job can access a protected GitHub Environment.
+For example, when a workflow targets the Production environment, GitHub can pause the deployment until an authorized reviewer approves it.
+
+🛠️ Practical Example:
+1. Configure Required Reviewers:
+Open your GitHub repository.
+Go to Settings → Environments.
+Create or select the production environment.
+Under Deployment protection rules, enable Required reviewers.
+Add the authorized users or teams.
+Save the configuration.
+
+2. Create a Deployment Workflow:
+
+name: Production Approval Demo
+
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   deploy:
+     runs-on: ubuntu-latest
+     environment: production
+
+      steps:
+       - name: Deploy Application
+         run: echo "Deploying application to Production..."
+
+🔍 How it works:
+A push to the main branch triggers the workflow.
+The deployment job targets the production environment.
+GitHub pauses the job and requests approval from an authorized reviewer.
+Once an authorized reviewer approves the deployment, the job continues.
+If the deployment is rejected, the job does not proceed.
+
+💡 Key Takeaway:
+Required reviewers add a manual approval checkpoint before sensitive deployments.
+Best practices:
+Require approvals for Production deployments.
+Assign approvals to trusted users or teams.
+Restrict deployment access to authorized branches.
+Review changes before approving a release.
+Keep approval responsibilities clear within the team.
+Remember: Required reviewers help ensure that critical deployments are reviewed and authorized before execution.
