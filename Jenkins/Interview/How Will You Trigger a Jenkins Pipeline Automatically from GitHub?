@@ -1,0 +1,43 @@
+DevOps Interview Question: How Will You Trigger a Jenkins Pipeline Automatically from GitHub?
+
+✅ Answer: Using GitHub Webhooks
+
+When a developer pushes code to GitHub, GitHub can automatically notify Jenkins through a webhook, which triggers the pipeline without any manual intervention.
+
+Setup Steps
+
+1️⃣ Install required Jenkins plugins:
+Git Plugin
+GitHub Plugin
+Pipeline Plugin
+
+2️⃣ Create a Jenkins Pipeline and connect it to the GitHub repository.
+
+3️⃣ Enable: Build Trigger → GitHub hook trigger for GITScm polling
+
+4️⃣ In GitHub: Repository → Settings → Webhooks → Add Webhook
+
+Configure:
+
+Payload URL: https://<jenkins-url>/github-webhook/
+Content Type: application/json
+Event: Push
+Workflow
+
+Developer Pushes Code 
+⬇️ GitHub Receives Commit 
+⬇️ Webhook Triggered 
+⬇️ Jenkins Receives Event 
+⬇️ Pipeline Starts Automatically 
+⬇️ Build → Test → Deploy 
+
+✅Webhook vs Poll SCM
+
+🔹 Webhook: GitHub notifies Jenkins instantly.
+🔹 Poll SCM: Jenkins periodically checks GitHub for changes.
+
+✅ Webhooks are preferred because they are faster and more efficient.
+
+🎯 Interview One-Liner:
+
+"I would configure a GitHub Webhook and enable the GitHub trigger in Jenkins. Whenever code is pushed to GitHub, GitHub sends an HTTP POST request to Jenkins, which automatically starts the CI/CD pipeline."
