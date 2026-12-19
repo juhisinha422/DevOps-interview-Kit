@@ -1,0 +1,11 @@
+What is a hypervisor?
+ 
+
+A hypervisor is a computer inside a computer.
+It lets 1 physical server run many virtual computers, like 1 building with many flats. 
+ 
+
+ 
+Two types, simple version:
+🔹 Bare Metal = runs directly on hardware (companies, production)
+🔹 Host = runs on a host OS (personal use, learning)
