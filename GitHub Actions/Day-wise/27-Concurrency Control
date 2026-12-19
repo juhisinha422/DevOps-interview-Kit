@@ -1,0 +1,50 @@
+Learning GitHub Actions – Concurrency Control
+
+In CI/CD pipelines, multiple workflow runs can sometimes execute at the same time.
+For example, if developers push multiple commits to the same branch, multiple deployment workflows may start simultaneously. This can lead to unnecessary resource usage or conflicting deployments.
+GitHub Actions provides Concurrency Control to manage workflow and job execution.
+
+📌 What is Concurrency Control?
+Concurrency control allows us to limit how many workflow runs or jobs execute simultaneously within the same concurrency group.
+We can use the concurrency keyword to ensure that only one run in a group executes at a time.
+
+🛠️ Practical Example:
+name: Concurrency Control Demo
+
+  on:
+   push:
+     branches:
+       - main
+
+  concurrency:
+   group: production-deployment
+   cancel-in-progress: true
+
+  jobs:
+   deploy:
+     runs-on: ubuntu-latest
+
+      steps:
+       - name: Start Deployment
+         run: |
+           echo "Deployment started..."
+           sleep 30
+
+        - name: Complete Deployment
+         run: echo "Deployment completed successfully!"
+
+🔍 How it works:
+concurrency defines the execution control for workflow runs.
+group assigns all matching workflow runs to the same concurrency group.
+Only one run in that group can execute at a time.
+cancel-in-progress: true cancels the currently running workflow when a newer run in the same group starts.
+This helps prevent outdated workflow runs from continuing.
+
+💡 Key Takeaway:
+Concurrency control helps us:
+Prevent overlapping deployments.
+Avoid unnecessary workflow execution.
+Reduce resource consumption.
+Keep CI/CD pipelines organized.
+
+Remember: By default, GitHub allows only one running and one pending run per concurrency group. With cancel-in-progress: true, a newer run can cancel the running one. Use this carefully for deployments that should not be interrupted.
