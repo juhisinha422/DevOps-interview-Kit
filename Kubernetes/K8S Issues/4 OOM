@@ -1,6 +1,16 @@
 OOMKilled (Out of Memory) But why ??
+What do you understand by: OOMKilled issue?
+How can you avoid it?
 
 Problem: Container killed because it used too much memory.
 Impact: Application crashes unexpectedly.
 Root Cause: Improper resource limits, memory leaks in app.
 Solution: Set memory requests/limits properly, fix app memory leak.
+
+-----
+
+When any container reaches its memory usage limit that has been configured for that container in the compose file. 
+That's the OOM kill(out of memory).
+
+We can avoid it by mentioning a safe number of RAM in the compose file. That the container will be well within the range no matter what. 
+We can also cap the application first.
