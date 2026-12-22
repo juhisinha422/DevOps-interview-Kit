@@ -1,0 +1,18 @@
+When designing a VPC architecture, should a Load Balancer be placed in a public subnet or private subnet? Why?
+
+When designing an AWS VPC architecture, the Load Balancer subnet placement depends on whether the application needs to be accessible from the internet or only internally.
+In AWS, we generally use two types of Load Balancers:
+1. Internet-facing Load Balancer → Public Subnets.
+2. Internal Load Balancer → Private Subnets.
+
+--->If users access our application from the internet, place an internet-facing Application Load Balancer (ALB) in public subnets across at least two Availability Zones.
+---->If an application is accessed only within your organization or VPC, use an internal Load Balancer in private subnets.
+
+To design the architecture as follows:
+1. Create a VPC across two Availability Zones.
+2. Place the internet-facing ALB in public subnets.
+3. Place EC2 instances in private application subnets.
+4. Place RDS in private database subnets.
+5. Configure NAT Gateway for outbound internet access when required.
+6. Configure Security Groups to allow only necessary communication.
+
