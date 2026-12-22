@@ -1,0 +1,7 @@
+In a pod you have 6 replica sets 3 are failed 3 are in ready state, what are the probable reasons and how will you debug it.
+
+
+"If I have six Pods, out of which three are healthy and three are failing, first I will identify whether the issue is application-level, container-level, or infrastructure-level.
+I will start with kubectl get pods to identify the exact failure status. Then I will use kubectl describe pod to investigate events and kubectl logs, including previous container logs, to identify application errors.
+After that, I will check node health, CPU and memory utilization, resource requests and limits, readiness and liveness probes, ConfigMaps, Secrets, and storage dependencies.
+Once I identify the root cause, I will apply the appropriate fix and verify that all six Pods become healthy and Ready. Finally, I will monitor the workload and ensure the issue does not recur."
