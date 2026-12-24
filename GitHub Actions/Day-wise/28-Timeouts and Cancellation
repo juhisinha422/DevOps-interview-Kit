@@ -1,0 +1,53 @@
+ Learning GitHub Actions – Timeouts and Cancellation
+
+In CI/CD pipelines, some jobs may take longer than expected due to slow builds, network issues, or unresponsive processes.
+If a workflow runs without proper time limits, it can waste resources and delay other tasks.
+GitHub Actions provides Timeouts and Cancellation to help manage workflow execution efficiently.
+
+📌 What are Timeouts and Cancellation?
+Timeouts: Set a maximum execution time for a job or step. If the time limit is exceeded, GitHub Actions automatically cancels it.
+Cancellation: Stops a running workflow or job when it is no longer needed.
+We can use timeout-minutes to configure execution limits.
+
+🛠️ Practical Example:
+name: Timeout and Cancellation Demo
+
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   build:
+     runs-on: ubuntu-latest
+     timeout-minutes: 5
+
+      steps:
+       - name: Checkout Repository
+         uses: actions/checkout@v4
+
+        - name: Build Application
+         timeout-minutes: 2
+         run: |
+           echo "Starting application build..."
+           sleep 30
+           echo "Build completed successfully!"
+
+        - name: Display Completion
+         run: echo "Workflow completed!"
+
+🔍 How it works:
+timeout-minutes: 5 sets a maximum execution time of five minutes for the entire job.
+The Build Application step has its own two-minute timeout.
+If the build step exceeds its limit, GitHub Actions cancels that step and the job fails.
+If the job exceeds its overall timeout, GitHub Actions cancels the job.
+The final step executes only if the previous steps complete successfully.
+
+💡 Key Takeaway:
+Timeouts and cancellation help us:
+Prevent workflows from running indefinitely.
+Avoid wasting CI/CD resources.
+Handle stuck or slow processes.
+Keep pipeline execution under control.
+
+Remember: Use timeout-minutes at the job or step level to define execution limits. GitHub Actions also allows workflow runs to be cancelled manually from the Actions tab.
