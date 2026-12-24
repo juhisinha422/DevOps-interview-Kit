@@ -1,0 +1,65 @@
+Learning GitHub Actions – Retry Strategies
+
+In CI/CD pipelines, tasks can sometimes fail due to temporary network issues, unavailable services, or API rate limits.
+A temporary failure does not always mean the entire pipeline needs to stop. Retry strategies help us handle these situations more reliably.
+
+📌 What are Retry Strategies?
+Retry strategies allow us to execute a failed command or operation again when a temporary error occurs.
+GitHub Actions does not provide a universal built-in retry keyword for every step. However, we can implement retries using shell scripting or third-party actions.
+
+🛠️ Practical Example:
+We can use a Bash loop to retry a command up to three times.
+name: Retry Strategy Demo
+
+  on:
+  push:
+     branches:
+       - main
+
+  jobs:
+   deploy:
+     runs-on: ubuntu-latest
+
+      steps:
+       - name: Deploy with Retry
+         shell: bash
+         run: |
+           MAX_RETRIES=3
+           ATTEMPT=1
+
+            until ./deploy.sh; do
+             if [ "$ATTEMPT" -ge "$MAX_RETRIES" ]; then
+               echo "Deployment failed after 3 attempts"
+               exit 1
+             fi 
+
+             echo "Attempt $ATTEMPT failed. Retrying..."
+             ATTEMPT=$((ATTEMPT + 1))
+             sleep 10
+           done
+
+            echo "Deployment completed successfully!"
+
+🔍 How it works:
+MAX_RETRIES=3 sets the maximum number of attempts.
+ATTEMPT=1 initializes the first attempt.
+until ./deploy.sh runs the deployment script until it succeeds.
+If the command fails, the script waits 10 seconds before retrying.
+If all three attempts fail, the step exits with an error.
+If the deployment succeeds, the retry loop stops.
+
+💡 Key Takeaway:
+Retry strategies help us:
+Handle temporary failures.
+Improve pipeline reliability.
+Reduce unnecessary manual intervention.
+Recover from temporary network or service issues.
+
+Best practices:
+Set a maximum retry limit.
+Use delays between attempts.
+Prefer exponential backoff for repeated failures.
+Retry only operations that are safe to repeat.
+Log failures to make troubleshooting easier.
+
+Remember: Retries can help recover from temporary failures, but they cannot fix permanent issues such as incorrect credentials or invalid configurations.
