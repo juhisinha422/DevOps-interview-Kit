@@ -1,0 +1,16 @@
+An SRE says infra is stable, dev team says the system is slow, and monitoring shows everything is GREEN.
+Who do you believe - and what do you check first?
+
+Infrastructure can be healthy while the application is slow. Green monitoring dashboards do not necessarily mean the system is performing well.
+I need to check 
+1. Latency
+How long does the application take to respond?
+2. Traffic
+How many requests are coming into the system?
+3. Errors
+Are HTTP 500, 502, 503 or timeout errors increasing?
+4. Saturation
+Are resources approaching their limits?
+##----> we need to check the Load Balancer-->Target response time--->Healthy and unhealthy targets-->HTTP 5xx errors.
+##---->we need to check Kubernetes--->OOMKilled events-->CPU throttling--->Pod restarts
+##---->we need to check Check database performance--->Database CPU utilization--->Database connections--->Slow queries.
