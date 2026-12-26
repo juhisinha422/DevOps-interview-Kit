@@ -1,0 +1,103 @@
+Teamware Solutions – SRE DevOps Interview Questions
+1. Project & Experience
+1. Introduce yourself.
+2. Which project are you currently working on?
+3. What is the backend technology stack of your current project?
+4. Can you explain the types of issues or incidents you handle on a daily basis?
+5. How do you troubleshoot long-running or slow-running database queries?
+6. How did you automate tasks in your current project, and what was the impact?
+7. Can you share an experience or challenge you faced during your DevOps career?
+2. HTTP Status Codes & Security
+8. How do you troubleshoot a 403 Forbidden HTTP status code?
+9. What is the meaning of HTTP 403 Forbidden?
+10. What is the difference between authentication and authorization?
+11. What are the common reasons for getting a 403 error?
+3. Linux & Troubleshooting
+12. Do you have hands-on experience with Linux troubleshooting?
+13. How do you connect to a remote Linux server?
+14. How do you troubleshoot a server or application issue where a user is unable to perform a task?
+15. Which Linux commands do you use for server troubleshooting?
+16. What is the use of the ss command?
+17. How do you troubleshoot an SSH connection timeout?
+18. How do you check whether an EC2 instance is running or stopped?
+19. How do you find a process consuming high CPU?
+20. Write a one-line Linux command to display the top 10 CPU-consuming processes.
+21. How do you open and monitor a running log file?
+22. How do you check the last 100 lines of a log file?
+23. How do you find files older than one year and larger than 1 GB?
+24. Write a Linux command to find a particular process.
+25. How do you kill a process consuming high CPU?
+4. Python – Basic Concepts
+26. How do you rate yourself in Python out of 5?
+27. What is a dictionary in Python?
+28. How do you extract values from a dictionary?
+29. How do you check whether a key exists in a dictionary?
+30. What are the built-in dictionary methods in Python?
+31. How can you extract keys or values from a dictionary without using .keys() or .values()?
+32. Have you performed any automation using Python in your current project?
+33. How did you automate tasks using Python, and what was the impact?
+34. Can you write a Python script to clear old Docker images?
+35. Have you heard about the subprocess module in Python?
+36. What is the subprocess module in Python?
+37. Can you give an example of using the subprocess module?
+38. What is capture_output in Python's subprocess module?
+39. How do you handle errors in Python?
+40. What is the use of line.strip() in Python?
+41. What is the difference between a class and a function in Python?
+5. Python – Coding Questions
+42. Create a variable called file and assign the following path:
+file = "/var/tmp/application.log"
+
+
+43. Write a Python program to check file permissions.
+
+Check whether the file has:
+- Read permission
+- Write permission
+- Execute permission
+44. Write Python code to check file permissions using os.access().
+
+45. Write a Python script to read a file line by line and print only those lines containing the word error.
+
+46. Write a Python function that takes a name as input and returns its reverse.
+
+47. Write a Python program to reverse a string without using any predefined functions.
+
+Example from your interview:
+Input
+juhisinha
+Expected output
+ahnisihuj
+
+48. Write a Python script to clear old Docker images.
+6. SQL Questions
+49. Do you have experience working with SQL?
+50. What are ranking functions in SQL?
+51. What are SQL window functions?
+52. What is the difference between ROW_NUMBER(), RANK() and DENSE_RANK()?
+53. Write a SQL query to fetch duplicate records from a table.
+54. Can you fetch duplicate records without using a CTE?
+55. Write a SQL query to delete duplicate records.
+56. Write a SQL query to delete an employee record where employee number is 101.
+57. How do you print unique records from a table?
+58. How do you use SELECT DISTINCT to fetch unique records?
+7. CI/CD & DevOps
+59. What is CI/CD?
+60. What is the difference between Continuous Integration and Continuous Deployment?
+61. Explain your current project's CI/CD flow.
+62. Can you elaborate on the deployment phase?
+63. How do you handle rollbacks when a deployment fails?
+64. How do you perform testing in your CI/CD pipeline?
+65. What is the role of Jenkins in your deployment pipeline?
+66. How do you integrate SonarQube into a CI/CD pipeline?
+67. How do you deploy applications to Kubernetes or ECS?
+8. Monitoring & Observability
+68. Which monitoring tools are you currently using?
+69. What is the difference between Prometheus and Grafana?
+70. How does Prometheus collect metrics?
+71. How does Grafana visualize metrics collected by Prometheus?
+72. How do you monitor production infrastructure and troubleshoot incidents?
+9. Questions you asked the interviewer
+73. Do you have any information about the day-to-day DevOps and SRE challenges the team is currently focusing on?
+74. What are the day-to-day activities performed in this role?
+75. What are the next steps in the interview process?
