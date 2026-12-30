@@ -1,0 +1,68 @@
+Learning GitHub Actions – Dependency Caching
+
+In CI/CD pipelines, applications often require dependencies such as npm packages, Maven libraries, or Python packages.
+Downloading these dependencies every time a workflow runs can increase build time and consume unnecessary resources.
+GitHub Actions provides Dependency Caching to make builds faster and more efficient.
+
+📌 What is Dependency Caching?
+Dependency caching allows us to store and reuse downloaded dependencies between workflow runs.
+Instead of downloading the same packages repeatedly, GitHub Actions can restore them from a cache when the cache key matches.
+
+🛠️ Practical Example:
+Let's use actions/cache to cache Node.js dependencies.
+name: Dependency Caching Demo
+  on:
+   push:
+     branches:
+       - main
+
+  jobs:
+   build: 
+    runs-on: ubuntu-latest
+
+      steps:
+       - name: Checkout Repository
+         uses: actions/checkout@v4
+
+        - name: Setup Node.js
+         uses: actions/setup-node@v4
+         with:
+           node-version: 22
+
+        - name: Cache Dependencies
+         uses: actions/cache@v4
+         with:
+           path: ~/.npm
+           key: ${{ runner.os }}-node-${{ hashFiles('**/package-lock.json') }}
+           restore-keys: |
+             ${{ runner.os }}-node- 
+
+       - name: Install Dependencies
+         run: npm ci
+
+        - name: Build Application
+         run: npm run build
+
+🔍 How it works:
+actions/checkout@v4 checks out the repository.
+actions/setup-node@v4 configures the Node.js environment.
+path: ~/.npm specifies the directory to cache.
+key generates a unique cache key based on the operating system and package-lock.json file.
+restore-keys provides a fallback prefix to find a previously saved cache.
+npm ci installs the project dependencies, using the local npm cache when possible.
+If the exact cache key does not exist, GitHub Actions saves the cache for future workflow runs after the job completes successfully.
+
+💡 Key Takeaway:
+Dependency caching helps us:
+Reduce dependency installation time.
+Avoid repeatedly downloading packages.
+Improve CI/CD pipeline performance.
+Save network bandwidth.
+
+Best practices:
+Use lock files to generate reliable cache keys.
+Cache dependency directories, not entire workspaces.
+Update cache keys when dependencies change.
+Remember that caching is an optimization, not a replacement for dependency installation.
+
+Remember: A cache hit can speed up dependency installation, while a cache miss simply means dependencies need to be downloaded again.
