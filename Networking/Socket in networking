@@ -1,0 +1,37 @@
+What is a 𝘀𝗼𝗰𝗸𝗲𝘁 in networking? 🌐
+
+A socket is one endpoint of network communication.
+
+It consists of:
+- IP address
+- Port number
+
+Think of a college reception:
+
+𝗟𝗶𝘀𝘁𝗲𝗻𝗶𝗻𝗴 𝘀𝗼𝗰𝗸𝗲𝘁: The receptionist waits for visitors (incoming connections).
+
+𝗖𝗼𝗻𝗻𝗲𝗰𝘁𝗲𝗱 𝘀𝗼𝗰𝗸𝗲𝘁: Two people are having an active conversation.
+
+In networking:
+- Client = Initiates connection.
+- Server = Listens for incoming connections.
+- Port = Identifies the service.
+
+What is `𝘀𝘀` in Linux?
+
+`ss` stands for Socket Statistics.
+
+It's a Linux command used to view network sockets and check which ports are listening or which connections are active.
+
+Useful command:
+
+`𝙨𝙨 -𝙩𝙡𝙣𝙥`
+
+It displays listening TCP sockets and the processes using them.
+
+Remember the flags:
+
+- `-t` = TCP
+- `-l` = Listening
+- `-n` = Numeric
+- `-p` = Process
