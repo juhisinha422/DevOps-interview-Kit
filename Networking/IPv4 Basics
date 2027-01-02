@@ -1,0 +1,13 @@
+IPv4 Basics 
+
+→ 32-bit address
+→ 4 groups (octets)
+→ 8 bits per octet
+→ Range: 0–255 per octet
+→ Format: Dotted decimal
+
+Linux command:→ ip addr = Show IP addresses
+
+→ inet = IPv4 address
+→ lo = Loopback interface
+→ eth0 = Network interface
