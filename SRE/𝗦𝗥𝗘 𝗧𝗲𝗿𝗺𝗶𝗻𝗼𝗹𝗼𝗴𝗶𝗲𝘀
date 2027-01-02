@@ -1,0 +1,67 @@
+I𝗺𝗽𝗼𝗿𝘁𝗮𝗻𝘁 𝗦𝗥𝗘 𝗧𝗲𝗿𝗺𝗶𝗻𝗼𝗹𝗼𝗴𝗶𝗲𝘀 𝗘𝘃𝗲𝗿𝘆 𝗗𝗲𝘃𝗢𝗽𝘀 𝗘𝗻𝗴𝗶𝗻𝗲𝗲𝗿 𝗦𝗵𝗼𝘂𝗹𝗱 𝗞𝗻𝗼𝘄!
+
+Site Reliability Engineering (SRE) is more than just keeping applications up and running. It focuses on building reliable, scalable, and resilient systems through engineering and automation.
+
+If you're preparing for an SRE role or working in DevOps, here are some important terminologies you should understand.
+
+👉 1. SLI – Service Level Indicator
+A measurable metric that indicates how well a service is performing.
+Examples: Request latency, Error rate, Availability, Throughput
+
+👉 2. SLO – Service Level Objective
+The target or an objective that a service aims to achieve. It is the target or goal set for an SLI.
+Example: 
+SLI: Application availability.
+SLO: Application availability should be at least 99.9% every month.
+
+👉 3. SLA – Service Level Agreement
+A formal agreement between a service provider and its customer that defines expected service levels and potential consequences if they're not met.
+Example: 
+Your company promises customers 99.5% uptime per month.
+If uptime falls below 99.5%, customers may be eligible for service credits according to the agreement.
+
+👉 4. Error Budget
+The amount of unreliability a service can tolerate while still meeting its SLO.
+Example: With a 99.9% availability SLO, the error budget is 0.1%.
+
+👉 5. Toil
+Repetitive, manual, operational work that doesn't provide lasting value and can potentially be automated.
+Example: Manually restarting failed services every day.
+
+👉 6. MTTR – Mean Time to Recovery
+The average time required to restore a service after an incident.
+
+👉 7. MTTD – Mean Time to Detect
+The average time taken to identify that an incident has occurred.
+
+👉 8. MTBF – Mean Time Between Failures
+The average operating time between system failures.
+
+👉 9. Incident Management
+The process of identifying, responding to, resolving, and learning from service disruptions.
+
+👉 10. Observability
+The ability to understand a system's internal state through its outputs.
+The three commonly discussed pillars are:
+- Logs
+- Metrics
+- Traces
+
+👉 11. Burn Rate
+The speed at which a service consumes its error budget.
+A high burn rate indicates that the service is consuming its allowed unreliability too quickly.
+
+👉 12. High Availability (HA)
+Designing systems to minimize downtime and keep services accessible.
+
+👉 13. Fault Tolerance
+The ability of a system to continue operating even when some components fail.
+
+👉 14. Disaster Recovery (DR)
+The processes and strategies used to restore systems and services after major disruptions.
+
+👉 15. RTO – Recovery Time Objective
+The maximum acceptable time to restore a service after a disruption.
+
+👉 16. RPO – Recovery Point Objective
+The maximum acceptable amount of data loss, measured in time.
